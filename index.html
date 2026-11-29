@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Feedback</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        p {
+            text-align: center;
+            color: #64748b;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Campus Feedback</h1>
+        <p>Share your experience with us.</p>
+
+        <form id="feedbackForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name"
+                   maxlength="60" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email"
+                   maxlength="254" required>
+
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback"
+                      placeholder="Write your feedback (10–500 characters)"
+                      minlength="10"
+                      maxlength="500"
+                      required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="result" hidden></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("feedbackForm");
+        const message = document.getElementById("message");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const feedback = document.getElementById("feedback").value.trim();
+
+            message.textContent = "";
+            result.hidden = true;
+
+            if (!name || !email || !feedback) {
+                message.textContent = "Please complete all fields.";
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                message.textContent = "Please enter a valid email address.";
+                return;
+            }
+
+            if (feedback.length < 10 || feedback.length > 500) {
+                message.textContent =
+                    "Feedback must contain between 10 and 500 characters.";
+                return;
+            }
+
+            message.textContent = "Feedback submitted successfully!";
+
+            // Safe output: user input is displayed as text, not HTML.
+            result.textContent =
+                "Name: " + name +
+                "\nEmail: " + email +
+                "\nFeedback: " + feedback;
+
+            result.style.whiteSpace = "pre-wrap";
+            result.hidden = false;
+
+            form.reset();
+        });
+    </script>
+</body>
+</html>
